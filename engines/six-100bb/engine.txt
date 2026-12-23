@@ -1,0 +1,10 @@
+# Six players at 100 big blinds, 140 billion training iterations. The trained
+# strategy as it stands, with no search: it answers a bet of a size it was not
+# trained with as if it were the nearest size it knows.
+players 6
+stack 10000
+small_blind 50
+big_blind 100
+menu menus/paper.menu
+tables tables
+blueprint blueprints/six-100bb.blueprint

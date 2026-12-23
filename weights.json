@@ -1,0 +1,40 @@
+{
+  "source": "https://huggingface.co/GarodiaVaishnav/backroom/resolve/main",
+  "tables": {
+    "tables": [
+      {
+        "path": "tables/flop.buckets",
+        "bytes": 1286816,
+        "sha256": "34cb38ee06301c479472961fd581412787a5e9ad62169ad1c06ff55a946b2724"
+      },
+      {
+        "path": "tables/turn.buckets",
+        "bytes": 13960074,
+        "sha256": "f6e72010282215d979cd09c912736625b5c24acd67bf18a0c40ecafc7181a984"
+      },
+      {
+        "path": "tables/river.buckets",
+        "bytes": 123156278,
+        "sha256": "36c6cbea0e501a85a241a509d86f875f6e9aaa9df7defc63eb7ee727d4e4b85c"
+      }
+    ]
+  },
+  "strategies": {
+    "six-100bb": {
+      "players": 6,
+      "big_blinds": 100,
+      "gigabytes": 10.1,
+      "tables": "tables",
+      "file": {
+        "path": "blueprints/six-100bb.blueprint",
+        "bytes": 138436091721,
+        "sha256": "b6f48fe3225981ec9e590c5d52e6afeec2034c6e98f05da0eaa93ebc9f1e6d4d",
+        "packed": {
+          "path": "blueprints/six-100bb.blueprint.gz",
+          "bytes": 9955970169,
+          "sha256": "b5afe43d15bae834f7bb9fc43bf9ce28804505af6734d5e1a84056fab0c599ea"
+        }
+      }
+    }
+  }
+}

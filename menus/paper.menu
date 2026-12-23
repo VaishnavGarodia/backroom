@@ -1,0 +1,23 @@
+# The blueprint bet menu, reconstructed from the Pluribus paper.
+# Sizes are fractions of the pot after calling. Sources: docs/settings.md.
+#
+# round  raise-in-round: sizes
+
+# Preflop and flop sizes were never published. The preflop sizes are the ones
+# Pluribus used most in the 10,000 published hands; how many to keep at each
+# raise was set so the whole tree comes out at the paper's size.
+preflop 1:  0.4 0.5 0.6 0.75 1
+preflop 2:  0.75 1 1.5 2
+preflop 3:  0.5 1 allin
+preflop 4+: 1 allin
+
+# "Coarser" than preflop is all the paper says; this copies the later rounds.
+flop 1:  0.5 1 allin
+flop 2+: 1 allin
+
+# Stated in the supplement.
+turn 1:  0.5 1 allin
+turn 2+: 1 allin
+
+river 1:  0.5 1 allin
+river 2+: 1 allin

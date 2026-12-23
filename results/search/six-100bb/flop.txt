@@ -1,0 +1,9 @@
+six-100bb-search: 150000 deals, 6 seats, stacks of 10000, field on blueprint
+search over the blueprint: +0.87 bb per 100 hands, plus or minus 2.84 at 95%
+the seat on the blueprint alone: +3.59 bb per 100 hands (unpaired, noisy)
+deals with a searched decision: 31183 (20.8%), 39579 decisions, 1.279 s each on one thread
+  first searched with 2 players in: 25712 deals, 32299 decisions, +0.65 bb per 100 of all hands
+  first searched with 3 players in: 5260 deals, 7006 decisions, +0.33 bb per 100 of all hands
+  first searched with 4 players in: 209 deals, 271 decisions, -0.13 bb per 100 of all hands
+  first searched with 5 players in: 2 deals, 3 decisions, +0.00 bb per 100 of all hands
+636 seconds on 80 threads

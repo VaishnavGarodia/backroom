@@ -1,0 +1,3 @@
+# six-100bb without search. For comparison; six-100bb-river-search is the one to play.
+engine six-100bb
+fallback rules

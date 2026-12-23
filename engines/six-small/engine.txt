@@ -1,0 +1,9 @@
+# The small six-player strategy docs/training.md trains on a laptop: stacks of
+# 10 big blinds and 20 card buckets a round.
+players 6
+stack 1000
+small_blind 50
+big_blind 100
+menu menus/paper.menu
+tables tables20
+blueprint blueprints/six-small.blueprint

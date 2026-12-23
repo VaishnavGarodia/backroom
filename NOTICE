@@ -1,0 +1,19 @@
+Backroom
+Copyright 2026 Vaishnav Garodia
+
+This product is an independent implementation of published methods. It contains
+no code from Pluribus, which was never released, and is not connected with its
+authors. docs/papers.md lists the papers.
+
+Small pieces that come from elsewhere:
+
+- src/abstraction/equity.cpp holds Table 1 of Johanson, Burch, Valenzano and
+  Bowling, "Evaluating State-Space Abstractions in Extensive-Form Games"
+  (AAMAS 2013), as printed.
+- src/core/rng.h implements the xoshiro256** and SplitMix64 generators, which
+  their authors David Blackman and Sebastiano Vigna placed in the public domain,
+  and Daniel Lemire's method for unbiased bounded integers.
+- src/abstraction/hand_index.cpp follows the method of Kevin Waugh, "A Fast and
+  Optimal Hand Isomorphism Algorithm" (2013). The code is our own.
+- reference/openspiel_mccfr.csv holds numbers produced by running OpenSpiel
+  (Apache License 2.0, https://github.com/google-deepmind/open_spiel).

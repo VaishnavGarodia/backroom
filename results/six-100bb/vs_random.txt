@@ -1,0 +1,12 @@
+100000 hands, 6 seats, stacks of 10000 reset every hand
+seat player               bb per 100    +/- 95%   rebuys
+0    six-100bb                +441.1       38.7        0
+1    random                     -5.7       68.6        0
+2    random                   -131.3       68.1        0
+3    random                   -112.7       68.6        0
+4    random                   -133.9       68.8        0
+5    random                    -57.6       69.3        0
+answers the table had to correct: 0
+hands replayed through the rules and matched: 100000 of 100000
+6.0 microseconds per decision over 1066108 decisions, all seats
+decisions answered by six-100bb: 120197

@@ -1,0 +1,14 @@
+# Build output
+/build/
+__pycache__/
+
+# Downloaded or built: the trained strategies, card tables and training output
+/blueprints
+/tables*
+/checkpoints/
+
+# Published papers and hand logs, kept locally (docs/papers.md says where to get them)
+/papers/
+/data
+
+.DS_Store

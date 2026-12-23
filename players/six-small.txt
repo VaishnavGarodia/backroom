@@ -1,0 +1,3 @@
+# The small strategy of docs/training.md.
+engine six-small
+fallback fold

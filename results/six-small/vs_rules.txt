@@ -1,0 +1,12 @@
+100000 hands, 6 seats, stacks of 1000 reset every hand
+seat player               bb per 100    +/- 95%   rebuys
+0    six-small                  +6.8        2.4        0
+1    rules                      -0.7        2.1        0
+2    rules                      -0.3        2.1        0
+3    rules                      -0.5        2.1        0
+4    rules                      -2.5        2.0        0
+5    rules                      -2.8        2.0        0
+answers the table had to correct: 0
+hands replayed through the rules and matched: 100000 of 100000
+0.7 microseconds per decision over 857811 decisions, all seats
+decisions answered by six-small: 140349

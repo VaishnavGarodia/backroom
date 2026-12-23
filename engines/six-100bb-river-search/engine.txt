@@ -1,0 +1,42 @@
+# six-100bb with every river decision solved in play.
+players 6
+stack 10000
+small_blind 50
+big_blind 100
+menu menus/paper.menu
+tables tables
+blueprint blueprints/six-100bb.blueprint
+
+search river
+
+# Threads: the river's exact solver uses one.
+search_threads 1
+
+# A bet far off the menu, on a round that is not always searched, brings a
+# search of that round on. Far off means more than search_off_tree_ratio times
+# the largest size the strategy knows there, under the smallest divided by it,
+# or an all-in where the menu has none.
+search_preflop yes
+search_off_tree yes
+search_off_tree_ratio 2
+search_seconds 3
+search_turn_seconds 2
+search_sampled_threads 32
+search_buckets 500
+
+# Other players' ranges on a searched round come from the trained strategy.
+search_ranges blueprint
+
+# More than two players left, and the flop.
+search_menu menus/search-multi.menu
+search_vector_seconds 1
+
+# Two players left, turn and river.
+search_turn_menu menus/search-turn.menu
+search_river_menu menus/search-river.menu
+search_river_seconds 1
+
+# Thinking time: the times above are the least a search takes. It goes on
+# while its answer for the hand held is still moving (src/search/adaptive.h).
+search_adaptive yes
+search_adaptive_stretch 4

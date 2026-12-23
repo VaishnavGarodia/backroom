@@ -1,0 +1,11 @@
+# Bet sizes for a subgame solved from the turn (src/search/). It contains a
+# river for each of the 48 cards that can come, so the river part is kept
+# small.
+preflop 1+: allin
+flop 1+: allin
+
+turn 1:  1/2 1 allin
+turn 2+: allin
+
+river 1:  1/2 1 allin
+river 2+: allin

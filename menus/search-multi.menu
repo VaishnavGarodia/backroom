@@ -1,0 +1,20 @@
+# Bet sizes for the sampled search (src/search/multi_subgame.h): hands with
+# more than two players, and two-player hands on the flop. The paper gives a
+# search one to six raise sizes and 100 to 2,000 betting sequences; these
+# are our own choice within that (docs/how-it-works.md has the tree sizes).
+#
+# Before the flop it is only used after a raise the blueprint has no size
+# near, to the end of that round.
+preflop 1:  0.5 1
+preflop 2:  1 allin
+preflop 3+: allin
+
+flop 1:  1/2 1 allin
+flop 2:  1 allin
+flop 3+: allin
+
+turn 1:  1/2 1 allin
+turn 2+: allin
+
+river 1:  1/2 1 allin
+river 2+: allin

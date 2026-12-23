@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Backroom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">♠</span> <span>Backroom</span></div>
+  <div class="stats" id="stats">
+    <div class="stat"><span class="stat-label">Hands</span><span class="stat-value" id="stat-hands">0</span></div>
+    <div class="stat keep"><span class="stat-label">Net</span><span class="stat-value" id="stat-net">0 bb</span></div>
+    <div class="stat"><span class="stat-label">Per 100 hands</span><span class="stat-value" id="stat-rate">–</span></div>
+  </div>
+  <div class="top-actions" id="top-actions">
+    <label class="toggle"><input type="checkbox" id="auto-deal" checked><span>Auto deal</span></label>
+    <label class="toggle"><input type="checkbox" id="sound" checked><span>Sound</span></label>
+    <label class="toggle" id="reveal-toggle"><input type="checkbox" id="reveal" checked><span>Show all cards in replays</span></label>
+    <label class="speed">Speed
+      <select id="speed">
+        <option value="1.6">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="0.5">Fast</option>
+        <option value="0.2">Turbo</option>
+      </select>
+    </label>
+    <button class="btn ghost" id="new-table">New table</button>
+  </div>
+  <button class="btn ghost top-btn narrow-only" id="hands-toggle">Hands</button>
+  <button class="btn ghost top-btn compact-only more-toggle" id="more-toggle" aria-label="Settings" aria-expanded="false">☰</button>
+</header>
+<div class="shade" id="shade" hidden></div>
+
+<main class="layout">
+  <section class="stage">
+    <div class="table-wrap" id="table-wrap">
+      <div class="rail"><div class="felt"><div class="felt-line"></div></div></div>
+      <div class="center">
+        <div class="pot" id="pot" hidden><span class="chip-stack"></span><span id="pot-amount">0</span></div>
+        <div class="board" id="board"></div>
+        <div class="street-label" id="street-label"></div>
+      </div>
+      <div id="seats"></div>
+      <div id="fx"></div>
+    </div>
+
+    <div class="controls">
+    <div class="banner" id="replay-banner" hidden>
+      <span id="replay-title">Replay</span>
+      <div class="replay-controls">
+        <button class="btn small" id="replay-start" title="Back to the start">⏮</button>
+        <button class="btn small" id="replay-back" title="One step back">◀</button>
+        <button class="btn small primary" id="replay-play" title="Play or pause">▶</button>
+        <button class="btn small" id="replay-forward" title="One step forward">▶|</button>
+        <input type="range" id="replay-scrub" min="0" max="1" value="0">
+        <button class="btn small reveal" id="replay-reveal" hidden>Reveal cards</button>
+        <button class="btn small ghost" id="replay-exit">Back to the table</button>
+        <button class="btn small primary" id="replay-next">Next hand</button>
+      </div>
+    </div>
+
+    <div class="action-bar" id="action-bar" hidden>
+      <div class="raise-panel" id="raise-group">
+        <div class="presets" id="presets"></div>
+        <div class="raise-row">
+          <button class="btn step" id="raise-less" title="One big blind less">−</button>
+          <input type="range" id="raise-slider">
+          <button class="btn step" id="raise-more" title="One big blind more">+</button>
+          <label class="amount-box"><span id="raise-word">Raise to</span><input type="number" id="raise-amount" inputmode="numeric"></label>
+        </div>
+      </div>
+      <div class="main-actions">
+        <button class="btn action fold" id="act-fold">Fold <kbd>F</kbd></button>
+        <button class="btn action call" id="act-call">Call <kbd>C</kbd></button>
+        <button class="btn action raise" id="act-raise">Raise <kbd>R</kbd></button>
+      </div>
+    </div>
+    <div class="deal-bar" id="deal-bar" hidden>
+      <button class="btn reveal" id="reveal-now" hidden>Reveal cards</button>
+      <button class="btn primary" id="deal-next">Deal next hand <kbd>Space</kbd></button>
+    </div>
+    <div class="status" id="status">Connecting…</div>
+    </div>
+  </section>
+
+  <aside class="side" id="side">
+    <div class="side-tabs">
+      <button class="tab active" data-tab="hands">Hands</button>
+      <button class="tab" data-tab="log">This hand</button>
+      <button class="tab close narrow-only" id="side-close" aria-label="Close">✕</button>
+    </div>
+    <div class="panel" id="panel-hands"><div class="empty" id="hands-empty">Finished hands appear here. Pick one to replay it.</div><ol id="hand-list"></ol></div>
+    <div class="panel" id="panel-log" hidden><ol id="log"></ol></div>
+  </aside>
+</main>
+
+<div class="modal" id="setup" hidden>
+  <div class="dialog">
+    <h2>New table</h2>
+    <div class="field"><label for="seat-count">Seats</label>
+      <select id="seat-count"></select></div>
+    <div class="seat-picks" id="seat-picks"></div>
+    <div class="field"><label for="stack-bb">Stack (bb)</label>
+      <input type="number" id="stack-bb" min="2" max="1000" value="100"></div>
+    <div class="field"><label>Stacks</label>
+      <div class="choice">
+        <label><input type="radio" name="stacks" value="carry" checked> Carry over between hands</label>
+        <label><input type="radio" name="stacks" value="reset"> Reset to the starting stack every hand</label>
+      </div></div>
+    <p class="hint" id="setup-hint"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="setup-cancel">Cancel</button>
+      <button class="btn primary" id="setup-start">Sit down</button>
+    </div>
+  </div>
+</div>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
